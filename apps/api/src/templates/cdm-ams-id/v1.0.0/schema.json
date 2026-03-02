@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": ["meta", "facility", "monitoring", "emission", "calculation", "readiness", "revenue", "audit"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["template_version", "generated_at", "formula_version", "dataset_version", "dataset_source_sha256", "upload_sha256"],
+      "properties": {
+        "template_version": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "formula_version": { "type": "string" },
+        "dataset_version": { "type": "string" },
+        "dataset_source_sha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "upload_sha256": { "type": "string", "minLength": 64, "maxLength": 64 }
+      }
+    },
+    "facility": {
+      "type": "object",
+      "required": ["id", "name", "capacity_mw", "subregion_code"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string" },
+        "capacity_mw": { "type": "number" },
+        "subregion_code": { "type": "string" }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "required": ["period_start", "period_end", "total_mwh", "record_count"],
+      "properties": {
+        "period_start": { "type": "string", "format": "date" },
+        "period_end": { "type": "string", "format": "date" },
+        "total_mwh": { "type": "number" },
+        "record_count": { "type": "integer" }
+      }
+    },
+    "emission": {
+      "type": "object",
+      "required": ["lbs_per_mwh", "subregion_code", "dataset_version"],
+      "properties": {
+        "lbs_per_mwh": { "type": "number" },
+        "subregion_code": { "type": "string" },
+        "dataset_version": { "type": "string" }
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "required": ["raw_mt", "adjustment_factor", "adjusted_mt", "formula_version"],
+      "properties": {
+        "raw_mt": { "type": "number" },
+        "adjustment_factor": { "type": "number" },
+        "adjusted_mt": { "type": "number" },
+        "formula_version": { "type": "string" }
+      }
+    }
+  }
+}

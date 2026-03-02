@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CarbonLens Monitoring Report — {{facility.name}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #1a1a2e; line-height: 1.6; padding: 40px; font-size: 11pt; }
+    .header { border-bottom: 3px solid #16a34a; padding-bottom: 20px; margin-bottom: 30px; }
+    .header h1 { font-size: 22pt; color: #16a34a; margin-bottom: 4px; }
+    .header .subtitle { font-size: 11pt; color: #666; }
+    .meta-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 18px; margin-bottom: 24px; font-size: 9pt; font-family: 'Courier New', monospace; }
+    .meta-block .row { display: flex; margin-bottom: 2px; }
+    .meta-block .label { width: 200px; font-weight: bold; color: #475569; }
+    .meta-block .value { color: #1e293b; }
+    h2 { font-size: 14pt; color: #16a34a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 28px 0 14px 0; }
+    h2 .section-label { color: #94a3b8; font-weight: normal; font-size: 10pt; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #f1f5f9; text-align: left; padding: 8px 12px; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 10pt; }
+    tr:nth-child(even) { background: #fafbfc; }
+    .highlight { font-size: 28pt; font-weight: 700; color: #16a34a; }
+    .highlight-unit { font-size: 12pt; color: #64748b; font-weight: 400; }
+    .calc-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 20px; text-align: center; margin: 16px 0; }
+    .formula { font-family: 'Courier New', monospace; font-size: 10pt; color: #475569; margin-top: 8px; }
+    .status-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 9pt; font-weight: 600; }
+    .status-ready { background: #dcfce7; color: #166534; }
+    .status-not-ready { background: #fee2e2; color: #991b1b; }
+    .check-pass { color: #16a34a; }
+    .check-fail { color: #dc2626; }
+    .check-warn { color: #d97706; }
+    .footer { margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 16px; font-size: 8pt; color: #94a3b8; }
+    .disclaimer { font-style: italic; color: #94a3b8; font-size: 8pt; margin-top: 8px; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CarbonLens Monitoring Report</h1>
+  <div class="subtitle">CDM AMS-I.D — Grid-Connected Renewable Electricity Generation</div>
+</div>
+
+<div class="meta-block">
+  <div class="row"><span class="label">Upload SHA-256:</span><span class="value">{{meta.upload_sha256}}</span></div>
+  <div class="row"><span class="label">Dataset Version:</span><span class="value">{{meta.dataset_version}}</span></div>
+  <div class="row"><span class="label">Dataset Source SHA-256:</span><span class="value">{{meta.dataset_source_sha256}}</span></div>
+  <div class="row"><span class="label">Formula Version:</span><span class="value">{{meta.formula_version}}</span></div>
+  <div class="row"><span class="label">Report Generated:</span><span class="value">{{meta.generated_at}}</span></div>
+</div>
+
+<h2><span class="section-label">Section A —</span> Project Description</h2>
+<table>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>Facility Name</td><td>{{facility.name}}</td></tr>
+  <tr><td>Capacity</td><td>{{facility.capacity_mw}} MW</td></tr>
+  <tr><td>eGRID Subregion</td><td>{{facility.subregion_code}}</td></tr>
+  <tr><td>Facility ID</td><td style="font-family: monospace; font-size: 9pt;">{{facility.id}}</td></tr>
+</table>
+
+<h2><span class="section-label">Section B —</span> Monitoring Methodology</h2>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Emission Factor Source</td><td>EPA eGRID ({{emission.dataset_version}})</td></tr>
+  <tr><td>Subregion</td><td>{{emission.subregion_code}}</td></tr>
+  <tr><td>CO₂ Emission Rate</td><td>{{emission.lbs_per_mwh}} lbs CO₂/MWh</td></tr>
+  <tr><td>Conversion Factor</td><td>2,204.62 lbs/metric ton</td></tr>
+  <tr><td>Formula Version</td><td>{{calculation.formula_version}}</td></tr>
+</table>
+
+<h2><span class="section-label">Section C —</span> Monitoring Period</h2>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Period Start</td><td>{{monitoring.period_start}}</td></tr>
+  <tr><td>Period End</td><td>{{monitoring.period_end}}</td></tr>
+  <tr><td>Total Generation</td><td>{{monitoring.total_mwh}} MWh</td></tr>
+  <tr><td>Record Count</td><td>{{monitoring.record_count}} periods</td></tr>
+</table>
+
+<h2><span class="section-label">Section D —</span> Calculation</h2>
+<div class="calc-box">
+  <div class="highlight">{{calculation.adjusted_mt}} <span class="highlight-unit">metric tons CO₂</span></div>
+  <div class="formula">({{monitoring.total_mwh}} MWh × {{emission.lbs_per_mwh}} lbs/MWh) ÷ 2,204.62 × {{calculation.adjustment_factor}}</div>
+</div>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Raw Displacement</td><td>{{calculation.raw_mt}} MT CO₂</td></tr>
+  <tr><td>Adjustment Factor</td><td>{{calculation.adjustment_factor}}</td></tr>
+  <tr><td>Adjusted Displacement</td><td>{{calculation.adjusted_mt}} MT CO₂</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2><span class="section-label">Section E —</span> Certification</h2>
+
+<h3 style="margin: 16px 0 8px 0; font-size: 11pt;">Readiness Status</h3>
+<p>
+  <span class="status-badge {{#if (eq readiness.status 'READY_FOR_REPORT')}}status-ready{{else}}status-not-ready{{/if}}">
+    {{readiness.status}}
+  </span>
+  — {{readiness.blocking_count}} blocking issue(s), {{readiness.advisory_count}} advisory
+</p>
+
+<table style="margin-top: 12px;">
+  <tr><th>Check</th><th>Status</th><th>Message</th></tr>
+  {{#each readiness.checks}}
+  <tr>
+    <td>{{this.check}}</td>
+    <td class="{{#if (eq this.status 'PASS')}}check-pass{{else if (eq this.status 'FAIL')}}check-fail{{else}}check-warn{{/if}}">{{this.status}}</td>
+    <td>{{this.message}}</td>
+  </tr>
+  {{/each}}
+</table>
+
+<h3 style="margin: 24px 0 8px 0; font-size: 11pt;">Revenue Estimates</h3>
+<table>
+  <tr><th>Price/MT</th><th>Gross Revenue</th><th>Platform Fee</th><th>Net Revenue</th></tr>
+  {{#each revenue}}
+  <tr>
+    <td>${{this.price_per_mt}}</td>
+    <td>${{this.gross_revenue}}</td>
+    <td>{{this.platform_fee_pct}}%</td>
+    <td>${{this.net_revenue}}</td>
+  </tr>
+  {{/each}}
+</table>
+<p class="disclaimer">Revenue figures are estimates. Actual revenue depends on registry acceptance and market conditions.</p>
+
+<h3 style="margin: 24px 0 8px 0; font-size: 11pt;">Audit Trail</h3>
+<table>
+  <tr><th>Event</th><th>Timestamp</th></tr>
+  {{#each audit}}
+  <tr>
+    <td>{{this.event_type}}</td>
+    <td>{{this.created_at}}</td>
+  </tr>
+  {{/each}}
+</table>
+
+<div class="footer">
+  <p>Generated by CarbonLens v1.0 — Template: {{meta.template_version}}</p>
+  <p>This document is for informational purposes. It does not constitute a verified carbon credit certificate.</p>
+</div>
+
+</body>
+</html>

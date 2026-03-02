@@ -1,0 +1,18 @@
+{
+  "name": "carbonlens",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w packages/types && npm run build -w apps/api && npm run build -w apps/web",
+    "test": "npm test -w apps/api",
+    "seed:egrid": "npm run seed:egrid -w apps/api"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
